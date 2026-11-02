@@ -88,7 +88,7 @@
     "@types/node": "^26.6.6",
     "cspell": "^10.4.0",
     "cspell-check-unused-words": "^1.6.3",
-    "eslint": "^10.9.0",
+    "eslint": "^10.14.0",
     "jiti": "^2.7.0",
     "npm-run-all2": "^9.0.4",
     "oxfmt": "^0.64.0",
