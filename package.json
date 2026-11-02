@@ -86,7 +86,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "cspell": "^10.1.0",
+    "cspell": "^10.4.0",
     "cspell-check-unused-words": "^1.6.3",
     "eslint": "^10.9.0",
     "jiti": "^2.7.0",
