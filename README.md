@@ -455,40 +455,40 @@ Replace the preset, file patterns, and rules with the project's selections.
 
 ### VS Code, Cursor, and VS Code-based editors
 
-Create or merge `.vscode/extensions.json`:
+1. Create or merge `.vscode/extensions.json`:
 
-```json
-{
-  "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "EditorConfig.EditorConfig",
-    "oxc.oxc-vscode"
-  ],
-  "unwantedRecommendations": ["esbenp.prettier-vscode"]
-}
-```
+   ```json
+   {
+     "recommendations": [
+       "dbaeumer.vscode-eslint",
+       "EditorConfig.EditorConfig",
+       "oxc.oxc-vscode"
+     ],
+     "unwantedRecommendations": ["esbenp.prettier-vscode"]
+   }
+   ```
 
-Create or merge `.vscode/settings.json`:
+2. Create or merge `.vscode/settings.json`:
 
-```json
-{
-  "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSave": false,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.oxc": "explicit",
-    "source.fixAll.eslint": "explicit",
-    "source.format.oxc": "explicit"
-  },
-  "search.exclude": {
-    "**/coverage": true,
-    "**/dist": true,
-    "**/pnpm-lock.yaml": true
-  }
-}
-```
+   ```json
+   {
+     "editor.defaultFormatter": "oxc.oxc-vscode",
+     "editor.formatOnSave": false,
+     "editor.codeActionsOnSave": {
+       "source.fixAll.oxc": "explicit",
+       "source.fixAll.eslint": "explicit",
+       "source.format.oxc": "explicit"
+     },
+     "search.exclude": {
+       "**/coverage": true,
+       "**/dist": true,
+       "**/pnpm-lock.yaml": true
+     }
+   }
+   ```
 
-Remove conflicting project-level formatter and save-action settings. Keep every
-`editor.codeActionsOnSave` value set to `explicit`.
+3. Remove conflicting project-level formatter and save-action settings. Keep every
+   `editor.codeActionsOnSave` value set to `explicit`.
 
 ### JetBrains IDEs
 
@@ -543,12 +543,12 @@ vim.lsp.enable('eslint')
 
 ### Other editors
 
-Enable the editor's Oxfmt, Oxlint, ESLint, and EditorConfig integrations. If an
-Oxfmt integration is unavailable, format a file through the local CLI:
+1. Enable the editor's Oxfmt, Oxlint, ESLint, and EditorConfig integrations.
+2. If an Oxfmt integration is unavailable, format a file through the local CLI:
 
-```bash
-pnpm exec oxfmt --stdin-filepath src/foo.ts < src/foo.ts
-```
+   ```bash
+   pnpm exec oxfmt --stdin-filepath src/foo.ts < src/foo.ts
+   ```
 
 ## CI
 
