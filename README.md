@@ -500,33 +500,35 @@ Remove conflicting project-level formatter and save-action settings. Keep every
 
 ### Zed
 
-Create or merge `.zed/settings.json`. Repeat the language entry for every
-language Oxfmt must format:
+1. Install the Oxc extension: run `zed: extensions` from the command palette
+   and install **Oxc**. To have Zed install it automatically, add
+   `"auto_install_extensions": { "oxc": true }` to your personal Zed settings
+   (`zed: open settings`). Zed ignores that key in a project's
+   `.zed/settings.json`.
+2. Create or merge `.zed/settings.json`. Repeat the language entry for every
+   language Oxfmt must format:
 
-```json
-{
-  "auto_install_extensions": {
-    "oxc": true
-  },
-  "languages": {
-    "TypeScript": {
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ],
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      }
-    }
-  }
-}
-```
+   ```json
+   {
+     "languages": {
+       "TypeScript": {
+         "formatter": [
+           {
+             "language_server": {
+               "name": "oxfmt"
+             }
+           }
+         ],
+         "format_on_save": "on",
+         "prettier": {
+           "allowed": false
+         }
+       }
+     }
+   }
+   ```
 
-Enable Zed's ESLint language server for the project.
+3. Enable Zed's ESLint language server for the project.
 
 ### Neovim
 
